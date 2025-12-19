@@ -1,4 +1,5 @@
-from flask import Flask
+#app2.py
+from flask import Flask, jsonify
 app = Flask(__name__)
 
 @app.get('/')

@@ -9,14 +9,13 @@ pipeline{
         stage('build'){
             steps{
                 dir('app1'){
-                sh 'docker build -t $REPO:$TAG .'
+                buildImage()
                 }
             }
         }
         stage('deploy'){
             steps{
-                sh 'docker rm -f $REPO || true'
-                sh 'docker run -d --name $REPO -p $PORT:$PORT $REPO:$TAG'
+                deployApp()
             }    
         }
     }        

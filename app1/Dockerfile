@@ -1,7 +1,7 @@
 # Use an official Python runtime as a parent image
 From python:3.11-slim
 
-WORKDIR /app1
+WORKDIR /app
 
 # Copy only the requirements file to leverage Docker cacheing
 COPY requirements.txt .
@@ -15,7 +15,7 @@ COPY app1.py .
 
 # Create a non-root user and switch to it
 RUN useradd --create-home --shell /bin/bash appuser \
-    && chown -R appuser:appuser /app1
+    && chown -R appuser:appuser /app
 USER appuser
 
 EXPOSE 5000

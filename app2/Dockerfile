@@ -1,20 +1,20 @@
 # Use an official Python runtime as a parent image
 From python:3.11-slim
 
-WORKDIR /app2
+WORKDIR /app
 
 # Copy only the requirements file to leverage Docker cacheing
 COPY requirements.txt .
 
 # Use python -m pip and avoid cache
-Run python -m install pip --upgrade pip \
+RUN python -m pip install --upgrade pip \
     && python -m pip install --no-cache-dir -r requirements.txt
 
 # Copy application code
 COPY app2.py .
 
 # Create a non-root user and switch to it
-run useradd --create-home --shell /bin/bash appuser \
+RUN useradd --create-home --shell /bin/bash appuser \
     && chown -R appuser:appuser /app
 USER appuser
 

@@ -2,13 +2,15 @@ pipeline{
     agent any
     environment {
         REPO = "app2-flask"
-        TAG = "${BuildNumber}"
+        TAG = "${BUILD_NUMBER}"
         PORT = "5050"
     }
     stages{
         stage('build'){
             steps{
+                dir('app2'){
                 sh 'docker build -t $REPO:$TAG .'
+                }
             }
         }
         stage('deploy'){

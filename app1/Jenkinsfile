@@ -1,4 +1,10 @@
-# Mention your Shared Library name and Branch as per your setup
+// =====================================================
+// Jenkins Pipeline: App1
+// Purpose: Build and deploy Flask app
+// Owner: Ashish Chavan
+// =====================================================
+
+// Import shared Jenkins library
 @Library('my-shared-library@main') _
 pipeline{
     agent any

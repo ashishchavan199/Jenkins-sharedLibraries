@@ -1,3 +1,11 @@
+// =====================================================
+// Jenkins Pipeline: App1
+// Purpose: Build and deploy Flask app
+// Owner: DevOps Team
+// =====================================================
+
+// Import shared Jenkins library
+@Library('my-shared-library@main') _
 pipeline{
     agent any
     environment {
